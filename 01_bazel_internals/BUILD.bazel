@@ -1,0 +1,6 @@
+genrule(
+    name = "test_integration",
+    srcs = ["README.md"],
+    outs = ["greetings.txt"],
+    cmd = "echo 'Hello from:' > $@ && cat $< >> $@",
+)

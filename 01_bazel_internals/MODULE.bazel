@@ -1,0 +1,7 @@
+module(
+    name = "bazel_internals",
+    version = "0.1"
+)
+
+bazel_dep(name = "rules_swift", version = "4.3.0")
+bazel_dep(name = "rules_python", version = "2.5.0")
