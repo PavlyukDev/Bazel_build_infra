@@ -1,0 +1,8 @@
+{
+  "name": "User",
+  "fields": {
+    "name": "string",
+    "age": "integer",
+    "isActive": "boolean"
+  }
+}
