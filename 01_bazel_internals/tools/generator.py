@@ -51,10 +51,18 @@ def _validate_scheme(scheme, scheme_path):
 
 
 def _generate_scheme(scheme, model_path):
-    lines = [ f"struct {scheme['name']} {{\n"]
+    lines = [ f"public struct {scheme['name']} {{\n"]
+    init_definition = []
+    init_body = []
     for field_name, type in scheme['fields'].items():
-        lines.append(f'  let {field_name}: {SUPPORTED_TYPES[type]}\n')
+        swift_type = SUPPORTED_TYPES[type]
+        lines.append(f'  public let {field_name}: {swift_type}\n')
+        init_definition.append(f'{field_name}: {swift_type}')
+        init_body.append(f'    self.{field_name} = {field_name}\n')
 
+    lines.append(f"\n  public init({', '.join(init_definition)}) {{\n")
+    lines += init_body
+    lines.append("  }\n")
     lines.append("}")
 
     model_path.parent.mkdir(parents=True, exist_ok=True)

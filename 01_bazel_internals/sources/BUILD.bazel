@@ -1,0 +1,14 @@
+load("@rules_swift//swift:swift_binary.bzl", "swift_binary")
+load("@rules_swift//swift:swift_library.bzl", "swift_library")
+
+swift_binary(
+    name = "cli",
+    srcs = glob(["*.swift"]),
+    deps = [":generated_scheme"]
+)
+
+swift_library(
+    name = "generated_scheme",
+    srcs = ["//:generate_user"],
+    module_name = "User"
+)

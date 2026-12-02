@@ -11,4 +11,5 @@ swift_dto_generator(
     name = "generate_user",
     scheme = "//:schemas/User.json",
     output_name = "User.swift",
+    visibility = ['//visibility:public']
 )
