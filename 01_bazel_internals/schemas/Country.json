@@ -1,0 +1,7 @@
+{
+  "name": "Country",
+  "fields": {
+    "name": "string",
+    "shortName": "string"
+  }
+}

@@ -1,16 +1,29 @@
+load(":scheme_library.bzl", "SchemeInfo")
+load("@bazel_skylib//lib:paths.bzl", "paths")
+
 def _swift_dto_generator(ctx):
-    swift_file = ctx.actions.declare_file(ctx.attr.output_name)
+    all_schemes = depset(transitive = [target[SchemeInfo].schemes for target in ctx.attr.srcs])
 
-    args = ["--scheme-path", ctx.file.scheme.path, "--model-path", swift_file.path]
+    swift_files = []
+    seen = []
+    for scheme in all_schemes.to_list():
+        basename = paths.replace_extension(scheme.basename, ".swift")
+        if basename in seen:
+            fail("The name {} has been used already. Rename the scheme {}".format(basename, scheme.path))
+        seen.append(basename)
 
-    ctx.actions.run(
-        executable = ctx.executable.tool,
-        arguments = args,
-        inputs = [ctx.file.scheme],
-        outputs = [swift_file]
-    )
+        swift_file = ctx.actions.declare_file('{}/{}'.format(ctx.attr.output_dir, basename))
+        swift_files.append(swift_file)
+        args = ["--scheme-path", scheme.path, "--model-path", swift_file.path]
 
-    return [DefaultInfo(files = depset([swift_file]))]
+        ctx.actions.run(
+            executable = ctx.executable.tool,
+            arguments = args,
+            inputs = [scheme],
+            outputs = [swift_file]
+        )
+
+    return [DefaultInfo(files = depset(swift_files))]
 
 swift_dto_generator = rule(
     implementation = _swift_dto_generator,
@@ -20,7 +33,7 @@ swift_dto_generator = rule(
             executable = True,
             cfg = "exec"
         ),
-        "scheme": attr.label(allow_single_file = True),
-        "output_name": attr.string(mandatory = True)
+        "srcs": attr.label_list(providers = [SchemeInfo]),
+        "output_dir": attr.string(mandatory = False, default = 'generated')
     }
 )

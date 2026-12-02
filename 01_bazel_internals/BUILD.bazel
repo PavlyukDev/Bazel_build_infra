@@ -1,4 +1,5 @@
 load("//rules:generator.bzl", "swift_dto_generator")
+load("@//rules:scheme_library.bzl", "scheme_library")
 
 genrule(
     name = "test_integration",
@@ -7,9 +8,34 @@ genrule(
     cmd = "echo 'Hello from:' > $@ && cat $< >> $@",
 )
 
+scheme_library(
+    name = "user",
+    srcs = [
+        "//:schemas/User.json"
+    ],
+    deps = [":address"],
+    visibility = ['//visibility:private']
+)
+
+scheme_library(
+    name = "address",
+    srcs = [
+        "//:schemas/Address.json"
+    ],
+    deps = [":country"],
+    visibility = ['//visibility:private']
+)
+
+scheme_library(
+    name = "country",
+    srcs = [
+        "//:schemas/Country.json"
+    ],
+    visibility = ['//visibility:private']
+)
+
 swift_dto_generator(
     name = "generate_user",
-    scheme = "//:schemas/User.json",
-    output_name = "User.swift",
+    srcs = [":user"],
     visibility = ['//visibility:public']
 )
