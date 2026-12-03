@@ -11,7 +11,7 @@ SWIFT_TYPES_MAP = {
 
 CPP_TYPES_MAP = {
     'boolean'   : 'bool',
-    'string'    : 'string',
+    'string'    : 'std::string',
     'integer'   : 'int'
     }
 
@@ -78,7 +78,11 @@ def swift_scheme(scheme):
     return lines
 
 def cpp_scheme(scheme):
-    lines = [ f"struct {scheme['name']} {{\n"]
+    lines = [
+        "#pragma once\n",
+        "#include <string>\n",
+        f"struct {scheme['name']} {{\n"
+        ]
     for field_name, type in scheme['fields'].items():
         cpp_type = CPP_TYPES_MAP[type]
         lines.append(f'  {cpp_type} {field_name};\n')

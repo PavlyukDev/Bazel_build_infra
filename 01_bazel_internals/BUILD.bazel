@@ -1,4 +1,4 @@
-load("//rules:generator.bzl", "swift_dto_generator")
+load("//rules:generator.bzl", "swift_dto_generator", "cpp_dto_generator")
 load("@//rules:scheme_library.bzl", "scheme_library")
 
 genrule(
@@ -35,7 +35,15 @@ scheme_library(
 )
 
 swift_dto_generator(
-    name = "generate_user",
+    name = "generate_swift_user",
     srcs = [":user"],
+    output_dir = "swift",
+    visibility = ['//visibility:public']
+)
+
+cpp_dto_generator(
+    name = "generate_cpp_user",
+    srcs = [":user"],
+    output_dir = "cpp",
     visibility = ['//visibility:public']
 )

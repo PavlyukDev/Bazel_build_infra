@@ -5,3 +5,4 @@ py_binary(
     srcs = ['generator.py'],
     visibility = ['//visibility:public']
 )
+

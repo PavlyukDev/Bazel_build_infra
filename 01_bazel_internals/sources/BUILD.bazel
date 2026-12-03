@@ -1,14 +1,27 @@
 load("@rules_swift//swift:swift_binary.bzl", "swift_binary")
 load("@rules_swift//swift:swift_library.bzl", "swift_library")
+load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
 
 swift_binary(
-    name = "cli",
-    srcs = glob(["*.swift"]),
-    deps = [":generated_scheme"]
+    name = "swift_cli",
+    srcs = glob(["swift/*.swift"]),
+    deps = [":generated_swift_scheme"]
 )
 
 swift_library(
-    name = "generated_scheme",
-    srcs = ["//:generate_user"],
+    name = "generated_swift_scheme",
+    srcs = ["//:generate_swift_user"],
     module_name = "User"
+)
+
+cc_binary(
+    name = "cpp_cli",
+    srcs = glob(["cpp/*.cc"]),
+    deps = ["generated_cpp_scheme"]
+)
+
+cc_library(
+    name = "generated_cpp_scheme",
+    hdrs = ["//:generate_cpp_user"],
 )
