@@ -14,7 +14,7 @@ def _swift_dto_generator(ctx):
 
         swift_file = ctx.actions.declare_file('{}/{}'.format(ctx.attr.output_dir, basename))
         swift_files.append(swift_file)
-        args = ["--scheme-path", scheme.path, "--model-path", swift_file.path]
+        args = ["--scheme-path", scheme.path, "--model-path", swift_file.path, "--language", "swift"]
 
         ctx.actions.run(
             executable = ctx.executable.tool,
