@@ -1,5 +1,6 @@
 load("//rules:generator.bzl", "swift_dto_generator", "cpp_dto_generator")
 load("@//rules:scheme_library.bzl", "scheme_library")
+load("//rules:multi_mode.bzl", "multi_compilation_mode")
 
 genrule(
     name = "test_integration",
@@ -46,4 +47,9 @@ cpp_dto_generator(
     srcs = [":user"],
     output_dir = "cpp",
     visibility = ['//visibility:public']
+)
+
+multi_compilation_mode(
+    name = "cpp_build_variants",
+    target = "//sources:cpp_cli"
 )

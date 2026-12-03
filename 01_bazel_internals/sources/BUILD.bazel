@@ -18,7 +18,8 @@ swift_library(
 cc_binary(
     name = "cpp_cli",
     srcs = glob(["cpp/*.cc"]),
-    deps = ["generated_cpp_scheme"]
+    deps = ["generated_cpp_scheme"],
+    visibility = ['//visibility:public']
 )
 
 cc_library(
