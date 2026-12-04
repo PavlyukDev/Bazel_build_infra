@@ -11,6 +11,8 @@ Use Bazelisk on macOS with the Apple development tools installed. Run these comm
 | `bazelisk aquery //:generate_swift_user` | Inspect generation actions and their declared inputs and outputs. |
 | `bazelisk build //:cpp_build_variants` | Build the C++ CLI in both debug and optimized configurations. |
 
+See [Debugging Bazel builds](docs/debugging.md) for a walkthrough of the target, configured target, and action graphs.
+
 To audit the schema dependency graph:
 
 ```sh
