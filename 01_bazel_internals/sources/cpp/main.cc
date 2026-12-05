@@ -2,6 +2,10 @@
 #include <iostream>
 #include "cpp/User.h"
 
+#ifndef GREETING
+#define GREETING "Hello"
+#endif
+
 using std::string;
 
 int main() {
@@ -10,5 +14,5 @@ int main() {
     user.age = 23;
     user.isActive = true;
 
-    std::cout << "Hellp from CPP" << user.name;
+    std::cout << GREETING << " from CPP" << user.name;
 }

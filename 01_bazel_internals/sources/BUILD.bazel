@@ -15,10 +15,25 @@ swift_library(
     module_name = "User"
 )
 
+config_setting(
+    name = "debug_cm",
+    values = {"compilation_mode": "dbg"},
+)
+
+config_setting(
+    name = "optimization_cm",
+    values = {"compilation_mode": "opt"},
+)
+
 cc_binary(
     name = "cpp_cli",
     srcs = glob(["cpp/*.cc"]),
     deps = ["generated_cpp_scheme"],
+    local_defines = select({
+        ":debug_cm": ["""GREETING='"[debug] Hey"'"""],
+        ":optimization_cm": ["""GREETING='"[opt] Hello"'"""],
+        "//conditions:default": ['GREETING=\\"Howdy\\"'],
+    }),
     visibility = ['//visibility:public']
 )
 
