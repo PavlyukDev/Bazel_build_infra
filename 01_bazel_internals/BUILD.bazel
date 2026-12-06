@@ -1,6 +1,7 @@
 load("//rules:generator.bzl", "swift_dto_generator", "cpp_dto_generator")
 load("@//rules:scheme_library.bzl", "scheme_library")
 load("//rules:multi_mode.bzl", "multi_compilation_mode")
+load("//rules:toolchains.bzl", "generator_toolchain")
 
 genrule(
     name = "test_integration",
@@ -52,4 +53,22 @@ cpp_dto_generator(
 multi_compilation_mode(
     name = "cpp_build_variants",
     target = "//sources:cpp_cli"
+)
+
+toolchain_type(
+    name = "generator_toolchain_type",
+    visibility = ["//visibility:public"]
+)
+
+generator_toolchain(
+    name = "generator_toolchain_macos_impl",
+    generator_binary = "//tools:generator"
+)
+
+toolchain(
+    name = "generatot_toolchain_macos",
+    toolchain = ":generator_toolchain_macos_impl",
+    toolchain_type = ":generator_toolchain_type",
+    exec_compatible_with = ["@platforms//os:macos"],
+    target_compatible_with = ["@platforms//os:macos"]
 )

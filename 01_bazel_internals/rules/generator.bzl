@@ -2,6 +2,9 @@ load(":scheme_library.bzl", "SchemeInfo")
 load("@bazel_skylib//lib:paths.bzl", "paths")
 
 def _dto_generator_impl(ctx):
+    toolchain = ctx.toolchains["//:generator_toolchain_type"]
+    generator_binary = toolchain.generatorinfo.generator_binary
+
     all_schemes = depset(transitive = [target[SchemeInfo].schemes for target in ctx.attr.srcs])
 
     swift_files = []
@@ -18,10 +21,10 @@ def _dto_generator_impl(ctx):
         args = ["--scheme-path", scheme.path, "--model-path", swift_file.path, "--language", ctx.attr._language]
 
         ctx.actions.run(
-            executable = ctx.executable.tool,
+            executable = generator_binary,
             arguments = args,
             inputs = [scheme],
-            outputs = [swift_file]
+            outputs = [swift_file],
         )
 
     return [DefaultInfo(files = depset(swift_files))]
@@ -30,14 +33,10 @@ def _dto_generator_impl(ctx):
 _dto_generator = rule(
     implementation = _dto_generator_impl,
     attrs = {
-        "tool": attr.label(
-            default = Label('//tools:generator'),
-            executable = True,
-            cfg = "exec"
-        ),
         "srcs": attr.label_list(providers = [SchemeInfo]),
         "output_dir": attr.string(mandatory = False, default = 'generated')
-    }
+    },
+    toolchains = ["//:generator_toolchain_type"]
 )
 
 swift_dto_generator = rule(
