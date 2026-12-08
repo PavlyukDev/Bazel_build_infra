@@ -1,5 +1,5 @@
 load("//rules:generator.bzl", "swift_dto_generator", "cpp_dto_generator")
-load("@//rules:scheme_library.bzl", "scheme_library")
+load("//rules:scheme_library.bzl", "scheme_library")
 load("//rules:multi_mode.bzl", "multi_compilation_mode")
 load("//rules:toolchains.bzl", "generator_toolchain")
 
@@ -62,13 +62,47 @@ toolchain_type(
 
 generator_toolchain(
     name = "generator_toolchain_macos_impl",
-    generator_binary = "//tools:generator"
+    generator_binary = "//tools:generator",
+    exec_compatible_with = [
+        "@platforms//os:macos"
+    ],
 )
 
 toolchain(
     name = "generatot_toolchain_macos",
     toolchain = ":generator_toolchain_macos_impl",
     toolchain_type = ":generator_toolchain_type",
-    exec_compatible_with = ["@platforms//os:macos"],
-    target_compatible_with = ["@platforms//os:macos"]
+    exec_compatible_with = [
+        "@platforms//os:macos"
+    ],
+    target_compatible_with = [
+        "@platforms//os:macos"
+    ]
+)
+
+generator_toolchain(
+    name = "generator_linux_aarch64_impl",
+    generator_binary = "//tools:generator",
+    exec_compatible_with = [
+        "@platforms//os:linux",
+        "@platforms//cpu:aarch64",
+    ],
+)
+
+toolchain(
+    name = "generator_linux_aarch64_toolchain",
+    exec_compatible_with = [
+        "@platforms//os:linux",
+        "@platforms//cpu:aarch64",
+    ],
+    toolchain = ":generator_linux_aarch64_impl",
+    toolchain_type = ":generator_toolchain_type",
+)
+
+platform(
+    name = "rbe_linux_aarch64_platform",
+    constraint_values = [
+        "@platforms//os:linux",
+        "@platforms//cpu:aarch64",
+    ],
 )

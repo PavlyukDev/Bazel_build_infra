@@ -1,0 +1,7 @@
+build:rbe --extra_execution_platforms=//:rbe_linux_aarch64_platform
+build:rbe --remote_executor=grpc://127.0.0.1:8980
+build:rbe --remote_instance_name=hardlinking
+build:rbe --remote_default_exec_properties=OSFamily=linux
+build:rbe --remote_default_exec_properties=container-image=docker://ghcr.io/catthehacker/ubuntu:act-22.04@sha256:dd7654ffb01d5b7b54b23b9ce928a1f7f2d08c7b3d7e320b6574b55d7ccde78b
+build:rbe --strategy=Genrule=remote
+build:rbe --remote_download_outputs=all

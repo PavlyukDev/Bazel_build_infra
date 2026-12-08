@@ -2,6 +2,8 @@
 
 This lab uses Buildbarn on Docker Desktop for macOS. Run the Bazel examples from the sibling [Bazel Internals lab](../01_bazel_internals/README.md), which contains the actual build targets and pins Bazel 9.3.0.
 
+See [Debugging Bazel remote execution from macOS to Linux](debugging.md) for the generator, Python, and C++ toolchain walkthrough.
+
 ## Buildbarn setup
 
 Use the [upstream Docker Compose example](https://github.com/buildbarn/bb-deployments/tree/main/docker-compose). The frontend accepts Bazel requests at `127.0.0.1:8980`. The two storage services back the Action Cache and the content-addressable storage (CAS). The scheduler assigns actions to the worker, and the runner executes commands in a Linux container.

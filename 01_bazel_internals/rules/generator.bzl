@@ -25,6 +25,7 @@ def _dto_generator_impl(ctx):
             arguments = args,
             inputs = [scheme],
             outputs = [swift_file],
+            toolchain = "//:generator_toolchain_type"
         )
 
     return [DefaultInfo(files = depset(swift_files))]
